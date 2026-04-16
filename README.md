@@ -60,3 +60,16 @@ Primary docs:
   `./docs/diffusion-turb-refactoring-plan.md`
 - setup status:
   `./docs/setup-status.md`
+- git workflow:
+  `./docs/git-workflow.md`
+- agent rules:
+  `./AGENTS.md`
+
+Git workflow rules:
+
+- use `main` as the default branch name on GitHub
+- do not push directly to `main`
+- push work branches with `git push -u origin <branch-name>`
+- open GitHub pull requests from work branches into `main`
+- when adopting an existing remote, archive old top-level contents before
+  merging this refactor tree into the repository
