@@ -71,5 +71,6 @@ Git workflow rules:
 - do not push directly to `main`
 - push work branches with `git push -u origin <branch-name>`
 - open GitHub pull requests from work branches into `main`
+- delete merged work branches from both local and remote after the PR is merged
 - when adopting an existing remote, archive old top-level contents before
   merging this refactor tree into the repository

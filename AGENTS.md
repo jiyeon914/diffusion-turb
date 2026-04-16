@@ -8,6 +8,7 @@ Git workflow rules:
 - create a dedicated work branch for each coherent change
 - publish branches with `git push -u origin <branch-name>`
 - merge changes through GitHub pull requests into `main`
+- delete merged work branches from both local and remote after merge
 - when adopting an existing remote tree, move its prior top-level contents into
   `archive/` before merging the current refactor tree
 
