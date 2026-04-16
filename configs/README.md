@@ -15,6 +15,8 @@ Experiment configs are grouped by conceptual family rather than by legacy date.
 - `superres/`
   super-resolution task configs replacing the 20250306 to 20250321 superres
   family
+- `smoke/`
+  intentionally small real-data configs for end-to-end migration checks
 
 ## Current migration status
 
@@ -23,6 +25,9 @@ Experiment configs are grouped by conceptual family rather than by legacy date.
 - `t500/`
   partially active; `nt40_scale_shift.yaml` is the current migration reference
   path
+- `smoke/`
+  active and intended for quick real-data smoke tests and parity checks during
+  refactoring
 - `fdns/` and `superres/`
   reserved for later phases in the refactoring plan; no runnable configs are
   kept here until their task/data APIs are migrated
@@ -35,6 +40,7 @@ Use config filenames that describe the experiment concept directly, for example:
 - `fdns/nt20.yaml`
 - `t500/nt40.yaml`
 - `superres/nt20_one_step.yaml`
+- `smoke/baseline_nt10.yaml`
 
 Each config should document which legacy folder it replaces.
 

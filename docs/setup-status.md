@@ -39,6 +39,9 @@
 - original setup continuation note remains at:
   `~/research/SETUP_NEXT_STEPS.md`
 - keep using the legacy tree as read-only historical reference
+- `~/research/legacy/diffusion-turb-raw/environment.yml` is retained as a
+  historical record only; the actual study environment snapshot is kept in
+  `./environment.yml`
 - Codex sandbox sessions may not see the GPU; verify CUDA availability from a
   normal user shell in WSL
 
@@ -53,6 +56,8 @@
   `train.py` and `test.py` paths
 - baseline config family now exists under:
   `configs/baseline/{nt10,nt20,nt40,nt80}.yaml`
+- full-resolution `T=500` family now exists under:
+  `configs/t500/{nt10,nt20,nt40,nt80,nt120,nt160}.yaml`
 - first config-backed experiment added:
   `configs/t500/nt40_scale_shift.yaml`
 - `baseline_nt40_scale_shift_t500/` is currently a migration reference copied
@@ -61,6 +66,8 @@
 - old placeholder YAML files for `fdns`, `superres`, and `t500/nt10` were
   removed because they did not match the current structured config schema and
   implied runnable support that has not been migrated yet
+- smoke configs were added under `configs/smoke/` so real-data end-to-end
+  checks can run on a very small subset before larger migrations
 - current test path preserves the legacy timestep-major batching assumption, so
   `test.batch_size` must match `data.test_count`
 - legacy snapshot copy in `baseline_nt40_scale_shift_t500/` is still retained as

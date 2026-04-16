@@ -14,6 +14,10 @@ Environment files:
 
 - Legacy environment record:
   `~/research/legacy/diffusion-turb-raw/environment.yml`
+  kept as a historical server-side record and not as the final research
+  environment reference
+- Research environment snapshot used for the actual study:
+  `./environment.yml`
 - Local refactor environment:
   `./environment.dev.yml`
 

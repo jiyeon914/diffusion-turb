@@ -19,3 +19,30 @@ def test_load_baseline_configs():
         cfg = load_experiment_config(path)
         assert cfg.data.lead_time == lead_time
         assert cfg.diffusion.time_steps == 1000
+
+
+def test_load_t500_configs():
+    expectations = {
+        "configs/t500/nt10.yaml": 10,
+        "configs/t500/nt20.yaml": 20,
+        "configs/t500/nt40.yaml": 40,
+        "configs/t500/nt80.yaml": 80,
+        "configs/t500/nt120.yaml": 120,
+        "configs/t500/nt160.yaml": 160,
+    }
+    for path, lead_time in expectations.items():
+        cfg = load_experiment_config(path)
+        assert cfg.data.lead_time == lead_time
+        assert cfg.diffusion.time_steps == 500
+
+
+def test_load_smoke_configs():
+    expectations = {
+        "configs/smoke/baseline_nt10.yaml": (1000, 4, 2),
+        "configs/smoke/t500_nt10.yaml": (500, 4, 2),
+    }
+    for path, (steps, train_count, test_count) in expectations.items():
+        cfg = load_experiment_config(path)
+        assert cfg.diffusion.time_steps == steps
+        assert cfg.data.train_count == train_count
+        assert cfg.data.test_count == test_count
