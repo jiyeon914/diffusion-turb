@@ -1,0 +1,25 @@
+name: rs-diffusion-turb-py311
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - scipy
+  - matplotlib
+  - pandas
+  - tqdm
+  - pyyaml
+  - h5py
+  - jupyterlab
+  - ipykernel
+  - pytest
+  - black
+  - ruff
+  - pip:
+      - --index-url https://download.pytorch.org/whl/cu129
+      - torch==2.8.0
+      - torchvision==0.23.0
+      - torchaudio==2.8.0
+      - einops
+      - torchinfo
