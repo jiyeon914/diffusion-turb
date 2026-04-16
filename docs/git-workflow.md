@@ -7,6 +7,7 @@
 - create a work branch for each task or refactor slice
 - publish work branches with `git push -u origin <branch-name>`
 - merge changes through GitHub pull requests only
+- delete merged work branches from both local and remote after merge
 
 ## Adopting an existing remote repository
 
@@ -78,6 +79,14 @@ git push -u origin <branch-name>
 ```
 
 Open a pull request from `<branch-name>` into `main`.
+
+After the pull request is merged, delete the merged branch on GitHub and clean
+up the local branch as well.
+
+```bash
+git push origin --delete <branch-name>
+git branch -d <branch-name>
+```
 
 ## Notes
 
