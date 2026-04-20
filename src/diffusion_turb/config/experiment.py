@@ -36,6 +36,7 @@ class ModelConfig:
     channels: int = 1
     dim_mults: tuple[int, ...] = (1, 2, 4, 8)
     self_condition: bool = True
+    time_conditioning: str = "scale_shift"
 
 
 @dataclass(slots=True)

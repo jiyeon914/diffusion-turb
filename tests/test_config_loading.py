@@ -46,3 +46,15 @@ def test_load_smoke_configs():
         assert cfg.diffusion.time_steps == steps
         assert cfg.data.train_count == train_count
         assert cfg.data.test_count == test_count
+
+
+from diffusion_turb.config.experiment import ModelConfig
+
+
+def test_model_config_default_time_conditioning():
+    assert ModelConfig().time_conditioning == "scale_shift"
+
+
+def test_model_config_shift_time_conditioning():
+    cfg = ModelConfig(time_conditioning="shift")
+    assert cfg.time_conditioning == "shift"
