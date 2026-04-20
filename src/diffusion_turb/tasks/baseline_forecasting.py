@@ -29,6 +29,7 @@ def build_model(cfg: ExperimentConfig, device: str) -> UNet:
         channels=cfg.model.channels,
         dim_mults=cfg.model.dim_mults,
         self_condition=cfg.model.self_condition,
+        time_conditioning=cfg.model.time_conditioning,
     ).to(device)
 
 
