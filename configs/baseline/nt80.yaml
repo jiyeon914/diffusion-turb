@@ -19,6 +19,7 @@ model:
   channels: 1
   dim_mults: [1, 2, 4, 8]
   self_condition: true
+  time_conditioning: shift
 diffusion:
   time_steps: 1000
   beta_start: 0.0001
