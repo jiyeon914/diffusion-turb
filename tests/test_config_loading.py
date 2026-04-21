@@ -66,3 +66,20 @@ def test_baseline_configs_use_shift_time_conditioning():
     ):
         cfg = load_experiment_config(path)
         assert cfg.model.time_conditioning == "shift", path
+
+
+def test_t500_configs_use_shift_except_scale_shift():
+    shift_paths = (
+        "configs/t500/nt10.yaml",
+        "configs/t500/nt20.yaml",
+        "configs/t500/nt40.yaml",
+        "configs/t500/nt80.yaml",
+        "configs/t500/nt120.yaml",
+        "configs/t500/nt160.yaml",
+    )
+    for path in shift_paths:
+        cfg = load_experiment_config(path)
+        assert cfg.model.time_conditioning == "shift", path
+
+    scale_shift_cfg = load_experiment_config("configs/t500/nt40_scale_shift.yaml")
+    assert scale_shift_cfg.model.time_conditioning == "scale_shift"
