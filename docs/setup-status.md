@@ -72,3 +72,20 @@
   `test.batch_size` must match `data.test_count`
 - legacy snapshot copy in `baseline_nt40_scale_shift_t500/` is still retained as
   a reference during migration
+
+## Resolution notes (Phase 2-revisit, 2026-04-20)
+
+An audit on 2026-04-18 found that `src/diffusion_turb/models/unet.py` used FiLM
+scale-shift time conditioning, while the legacy folders named in
+`legacy_sources` for `configs/baseline/*` and most of `configs/t500/*` used
+shift-only conditioning (`20240912 ddpm nt{10,20,40,80}` and `20250110 nt{10,20,40,80,120,160} full res T500`).
+The earlier statement in this file that the baseline family was "diff-checked
+against the legacy tree and confirmed to differ only in config-level fields for
+the core `train.py` and `test.py` paths" was correct for those two files but
+did not cover `modules.py`.
+
+Phase 2-revisit resolved the gap by adding `ModelConfig.time_conditioning` with
+values `"shift"` and `"scale_shift"`, and setting `model.time_conditioning: shift`
+on every config whose `legacy_sources` point to the shift-only legacy families.
+`configs/t500/nt40_scale_shift.yaml` (legacy source `20250402 nt40 scale shift T500`)
+continues to use the default `"scale_shift"` mode.

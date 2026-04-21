@@ -58,27 +58,41 @@ class Block(nn.Module):
 
 
 class ResnetBlock(nn.Module):
-    def __init__(self, in_channels: int, out_channels: int, *, time_emb_dim: int | None = None, groups: int = 4) -> None:
+    def __init__(
+        self,
+        in_channels: int,
+        out_channels: int,
+        *,
+        time_emb_dim: int | None = None,
+        groups: int = 4,
+        time_conditioning: str = "scale_shift",
+    ) -> None:
         super().__init__()
-        self.mlp = (
-            nn.Sequential(
-                nn.SiLU(),
-                nn.Linear(time_emb_dim, out_channels * 2),
-            )
-            if exists(time_emb_dim)
-            else None
-        )
+        if time_conditioning not in ("scale_shift", "shift"):
+            raise ValueError(f"Unsupported time_conditioning: {time_conditioning!r}")
+        self.time_conditioning = time_conditioning
+        if exists(time_emb_dim):
+            proj_dim = out_channels * 2 if time_conditioning == "scale_shift" else out_channels
+            self.mlp = nn.Sequential(nn.SiLU(), nn.Linear(time_emb_dim, proj_dim))
+        else:
+            self.mlp = None
         self.block1 = Block(in_channels, out_channels, groups=groups)
         self.block2 = Block(out_channels, out_channels, groups=groups)
         self.res_conv = nn.Conv2d(in_channels, out_channels, 1) if in_channels != out_channels else nn.Identity()
 
     def forward(self, x: torch.Tensor, time_emb: torch.Tensor | None = None) -> torch.Tensor:
         scale_shift = None
+        shift_only = None
         if exists(self.mlp) and exists(time_emb):
-            time_emb = self.mlp(time_emb)
-            time_emb = rearrange(time_emb, "b c -> b c 1 1")
-            scale_shift = time_emb.chunk(2, dim=1)
+            projected = self.mlp(time_emb)
+            projected = rearrange(projected, "b c -> b c 1 1")
+            if self.time_conditioning == "scale_shift":
+                scale_shift = projected.chunk(2, dim=1)
+            else:
+                shift_only = projected
         h = self.block1(x, scale_shift)
+        if shift_only is not None:
+            h = h + shift_only
         h = self.block2(h)
         return h + self.res_conv(x)
 
@@ -160,10 +174,14 @@ class UNet(nn.Module):
         channels: int = 1,
         self_condition: bool = False,
         resnet_block_groups: int = 4,
+        time_conditioning: str = "scale_shift",
     ) -> None:
         super().__init__()
+        if time_conditioning not in ("scale_shift", "shift"):
+            raise ValueError(f"Unsupported time_conditioning: {time_conditioning!r}")
         self.channels = channels
         self.self_condition = self_condition
+        self.time_conditioning = time_conditioning
         input_channels = channels * (2 if self_condition else 1)
 
         init_dim = default(init_dim, dim)
@@ -172,7 +190,11 @@ class UNet(nn.Module):
         dims = [init_dim, *map(lambda m: dim * m, dim_mults)]
         in_out = list(zip(dims[:-1], dims[1:]))
 
-        block_klass = partial(ResnetBlock, groups=resnet_block_groups)
+        block_klass = partial(
+            ResnetBlock,
+            groups=resnet_block_groups,
+            time_conditioning=time_conditioning,
+        )
         time_dim = dim * 4
         self.time_mlp = nn.Sequential(
             PositionalEmbedding(dim),

@@ -1,4 +1,4 @@
-from diffusion_turb.config.experiment import load_experiment_config
+from diffusion_turb.config.experiment import ModelConfig, load_experiment_config
 
 
 def test_load_t500_config():
@@ -46,3 +46,42 @@ def test_load_smoke_configs():
         assert cfg.diffusion.time_steps == steps
         assert cfg.data.train_count == train_count
         assert cfg.data.test_count == test_count
+
+
+def test_model_config_default_time_conditioning():
+    assert ModelConfig().time_conditioning == "scale_shift"
+
+
+def test_model_config_shift_time_conditioning():
+    cfg = ModelConfig(time_conditioning="shift")
+    assert cfg.time_conditioning == "shift"
+
+
+def test_baseline_configs_use_shift_time_conditioning():
+    for path in (
+        "configs/baseline/nt10.yaml",
+        "configs/baseline/nt20.yaml",
+        "configs/baseline/nt40.yaml",
+        "configs/baseline/nt80.yaml",
+    ):
+        cfg = load_experiment_config(path)
+        assert cfg.model.time_conditioning == "shift", path
+
+
+def test_t500_configs_use_shift_time_conditioning():
+    for path in (
+        "configs/t500/nt10.yaml",
+        "configs/t500/nt20.yaml",
+        "configs/t500/nt40.yaml",
+        "configs/t500/nt80.yaml",
+        "configs/t500/nt120.yaml",
+        "configs/t500/nt160.yaml",
+    ):
+        cfg = load_experiment_config(path)
+        assert cfg.model.time_conditioning == "shift", path
+
+
+def test_t500_scale_shift_config_stays_on_default():
+    path = "configs/t500/nt40_scale_shift.yaml"
+    cfg = load_experiment_config(path)
+    assert cfg.model.time_conditioning == "scale_shift", path
